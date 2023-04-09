@@ -146,13 +146,15 @@ outputs[0] => outputs_data[0]
 
 
 
+lock grouy
+
 todo Anyone-can-pay 签名
 todo cheque cell 签名
 todo secp256k1 cell 签名
 todo pw-lock cell 签名
 todo omnilock cell 签名
 
-todu 数据存放
+todo 数据存放
 
 
 
