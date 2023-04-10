@@ -36,7 +36,7 @@ console.log(unpackRes.map(v => ({ tx_hash: v.tx_hash.toHexString(), index: v.ind
 ```
 根据这个 tx_hash, 找到交易 https://explorer.nervos.org/transaction/0xe2fb199810d49a4d8beec56718ba2593b665db9d52299a0f9e6e75416d73ff5c.
 计算 typeScript hash. 第二个的 `dep_type ` 为 `code`。
-<img width="1525" alt="image" src="https://user-images.githubusercontent.com/12881040/230818048-bde5afff-7444-4cb8-9fd6-0a705534ebb7.png">
+<img width="1480" alt="image" src="https://user-images.githubusercontent.com/12881040/230819126-c2137c73-67e2-4b19-bd9a-b0af0c74544d.png">
 
 ```javascript
 const { blockchain, utils } = require('@ckb-lumos/base')
