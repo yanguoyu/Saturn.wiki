@@ -8,7 +8,7 @@
    - hash_type 确定查找 code_hash 的方式，查找根据 hash_type 和 code_hash 在 cell_dep 中进行查找
     1. 如果 hash_type 是 data, 则取 cell_dep 中 data 的 hash 为 code_hash 的对应 cell
     2. 如果 hash_type 是 type, 则取 cell_dep 中 type 的 hash 为 code_hash 的对应 cell
-   需要注意的是，如果 cell_dep 中的 dep_type 为 dep_group 时，需要把 dep_group 里面的 cell 进行展开。dep_group 的 cell 里面的 data 存储了需要展开的 Outpoint. 比如展开 https://explorer.nervos.org/scripts#secp256k1_blake160 secp256，data 为 `0x02000000e2fb199810d49a4d8beec56718ba2593b665db9d52299a0f9e6e75416d73ff5c03000000e2fb199810d49a4d8beec56718ba2593b665db9d52299a0f9e6e75416d73ff5c01000000 `. 这个存储的方式使用的是 https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0008-serialization/0008-serialization.md#molecule， 存储的数据结构为 `{tx_hash: Uint256LE, index: Uint32LE }[]`。我们可以使用 https://github.com/ckb-js/lumos/tree/develop/packages/codec 进行展开。
+   需要注意的是，如果 cell_dep 中的 dep_type 为 dep_group 时，需要把 dep_group 里面的 cell 进行展开。dep_group 的 cell 里面的 data 存储了需要展开的 Outpoint. 比如展开 https://explorer.nervos.org/scripts#secp256k1_blake160 secp256，data 为 `0x02000000e2fb199810d49a4d8beec56718ba2593b665db9d52299a0f9e6e75416d73ff5c03000000e2fb199810d49a4d8beec56718ba2593b665db9d52299a0f9e6e75416d73ff5c01000000 `. 这个存储的方式使用的是 https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0008-serialization/0008-serialization.md#molecule， 存储的数据结构为 `{tx_hash: Uint256BE, index: Uint32LE }[]`。我们可以使用 https://github.com/ckb-js/lumos/tree/develop/packages/codec 进行展开。
 ```typescript
 const { molecule, number } = require('@ckb-lumos/codec')
 
